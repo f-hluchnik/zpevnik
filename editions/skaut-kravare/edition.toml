@@ -194,6 +194,8 @@ ink = "black"
 crop_marks = true
 spine_margin_mm = 12.5
 outer_margin_mm = 4.5
+# The book's 8 pt footnotes would print at about 5.5 pt on A5; 10 pt prints at about 7.
+footnote_size_pt = 10
 
 [print.cover]
 design = "print-cover/design.tex"

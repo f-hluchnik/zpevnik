@@ -50,6 +50,19 @@
 % printed book.
 \newcommand{\zpcoverpages}{\ifzp@print\ifdefined\zpprintwithoutcover\else
   \zpcoverpage\blankpage\fi\else\zpcoverpage\blankpage\fi}
+% The type size of the footnotes on paper (\zpprintfootnotesize, in pt, generated from the
+% edition's [print] table): a page printed smaller than A4 makes the class's 8 pt footnotes too
+% small to read (about 5.5 pt on A5). The leading and the space above a footnote grow with it.
+% The generated macros are read after this package, so the size is set at the document's start.
+\newdimen\zp@footnotesize
+\newcommand*{\zp@footnoteleading}{1.2}% baselineskip / type size, as in the class's sizes
+\newcommand*{\zp@footnotestrut}{0.84}% \footnotesep / type size: 0.7 of the leading, as in the class
+\AtBeginDocument{\ifzp@print\ifdefined\zpprintfootnotesize
+  \zp@footnotesize=\zpprintfootnotesize\p@
+  \renewcommand{\footnotesize}{%
+    \fontsize{\zp@footnotesize}{\zp@footnoteleading\zp@footnotesize}\selectfont}%
+  \setlength{\footnotesep}{\zp@footnotestrut\zp@footnotesize}%
+\fi\fi}
 % \zpscreenorprint{screen}{print}: the first on the screen, the second on paper.
 \newcommand{\zpscreenorprint}[2]{\ifzp@print#2\else#1\fi}
 % The contents (generated/obsah-*.tex, shared-pages/contents.tex). \zpcontentsentry{target}{text}:
