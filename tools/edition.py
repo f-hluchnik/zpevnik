@@ -62,6 +62,8 @@ TRUE = Kind("true", lambda v: v is True)
 BOOLEAN = Kind("true or false", lambda v: isinstance(v, bool))
 MILLIMETRES = Kind("a number of millimetres, 0 or more",
                    lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0)
+POINTS = Kind("a type size in points, more than 0",
+              lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0)
 TEXTS = Kind("a list of non-empty strings", lambda v: isinstance(v, list) and all(map(is_text, v)))
 TABLE = Kind("a table", lambda v: isinstance(v, dict))
 
@@ -82,7 +84,7 @@ PRINT_KEYS = {BLOCK_TABLE: TABLE, COVER_TABLE: TABLE}
 PAGE_SETTING_KEYS = {"paper": one_of(*PAPERS), "colour": one_of(RGB, CMYK), "profile": TEXT,
                      "crop_marks": BOOLEAN, "bleed_mm": MILLIMETRES}
 BLOCK_KEYS = {**PAGE_SETTING_KEYS, "ink": one_of(COLOUR_INK, BLACK_INK), "cover": BOOLEAN,
-              "spine_margin_mm": MILLIMETRES, "outer_margin_mm": MILLIMETRES}
+              "spine_margin_mm": MILLIMETRES, "outer_margin_mm": MILLIMETRES, "footnote_size_pt": POINTS}
 COVER_REQUIRED = {"design": TEXT}
 
 
@@ -122,6 +124,7 @@ class BlockSettings(PageSettings):
     cover: bool = True           # the book's own cover and its back start the block
     spine_margin_mm: float = 0   # no ink closer to the bound edge of the trimmed page
     outer_margin_mm: float = 0   # nor to its outer edge
+    footnote_size_pt: float | None = None  # the footnotes' type size before the block is scaled; None: the book's
 
 
 @dataclass(frozen=True, kw_only=True)

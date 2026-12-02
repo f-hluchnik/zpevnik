@@ -198,9 +198,10 @@ cover = false
 crop_marks = true
 spine_margin_mm = 12.5
 outer_margin_mm = 4
+footnote_size_pt = 9.5
 """
 PRINTED_BLOCK = BlockSettings(paper="A5", ink="black", cover=False, crop_marks=True, spine_margin_mm=12.5,
-                              outer_margin_mm=4)
+                              outer_margin_mm=4, footnote_size_pt=9.5)
 
 
 class PrintSettingsCase(unittest.TestCase):
@@ -242,7 +243,7 @@ class PrintTable(PrintSettingsCase):
     def test_without_the_table_the_block_is_the_screen_book_on_a4(self):
         self.assertEqual(self.settings(lite()), PrintSettings(block=BlockSettings(
             paper="A4", ink="colour", colour="rgb", profile="FOGRA39", cover=True, crop_marks=False,
-            bleed_mm=0, spine_margin_mm=0, outer_margin_mm=0)))
+            bleed_mm=0, spine_margin_mm=0, outer_margin_mm=0, footnote_size_pt=None)))
 
     def test_a_cmyk_block_names_its_profile_by_its_path_from_the_root(self):
         table = '[print.block]\ncolour = "cmyk"\nprofile = "printer.icc"\n'
@@ -250,7 +251,7 @@ class PrintTable(PrintSettingsCase):
 
     def test_every_key_is_checked(self):
         table = ('[print]\nsheet = 1\n[print.block]\npaper = "A3"\nink = "red"\ncolour = "lab"\n'
-                 'cover = "no"\nbleed_mm = -1\nmargin = 2\n')
+                 'cover = "no"\nbleed_mm = -1\nfootnote_size_pt = 0\nmargin = 2\n')
         self.assertEqual(self.errors(lite() + table), [
             "print: unknown key 'sheet'",
             "print.block: unknown key 'margin'",
@@ -258,7 +259,8 @@ class PrintTable(PrintSettingsCase):
             'print.block: \'colour\' must be "rgb" or "cmyk"',
             "print.block: 'bleed_mm' must be a number of millimetres, 0 or more",
             'print.block: \'ink\' must be "colour" or "black"',
-            "print.block: 'cover' must be true or false"])
+            "print.block: 'cover' must be true or false",
+            "print.block: 'footnote_size_pt' must be a type size in points, more than 0"])
 
     def test_the_keys_must_go_together(self):
         table = ('[print.block]\nink = "black"\ncolour = "rgb"\nprofile = "printer.icc"\n'

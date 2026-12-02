@@ -51,6 +51,7 @@ ink = "black"
 crop_marks = true
 spine_margin_mm = 12.5
 outer_margin_mm = 4.5
+footnote_size_pt = 10
 ```
 
 | Key | Default | Meaning |
@@ -58,6 +59,7 @@ outer_margin_mm = 4.5
 | `paper` | `"A4"` | The trimmed page: `"A4"` or `"A5"`. On A5 the A4 pages are scaled down to about 70 %. |
 | `spine_margin_mm` | `0` | No ink closer than this to the bound edge (left on odd pages, right on even ones). |
 | `outer_margin_mm` | `0` | No ink closer than this to the outer edge. |
+| `footnote_size_pt` | the book's, 8 | The type size of the footnotes, before the pages are scaled to the paper. On A5 the pages are scaled to about 70 %, so the book's 8 pt footnotes print at about 5.5 pt and 10 at about 7. Larger footnotes take more room: the build says which song no longer fits its page. |
 | `ink` | `"colour"` | `"black"`: everything in black ink alone, for a one-colour press. |
 | `colour` | `"rgb"` | With colour ink: `"rgb"` or `"cmyk"` (below). |
 | `profile` | `"FOGRA39"` | With `colour = "cmyk"`: the colour profile of the printer's press and paper; `"FOGRA39"` or a `.icc` file the printer gives, its path relative to the edition's folder. |

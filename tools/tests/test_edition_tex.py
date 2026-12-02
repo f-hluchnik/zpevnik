@@ -43,6 +43,14 @@ class Macros(unittest.TestCase):
         tex = macros_tex(BOOK, edition("lite", printing=printing))
         self.assertIn("\\newcommand*{\\zpprintwithoutcover}{}\n", tex)
 
+    def test_a_block_without_a_footnote_size_keeps_the_books(self):
+        self.assertNotIn("zpprintfootnotesize", macros_tex(BOOK, edition("lite")))
+
+    def test_a_block_with_a_footnote_size_says_it_in_points(self):
+        printing = PrintSettings(block=BlockSettings(footnote_size_pt=10.0))
+        tex = macros_tex(BOOK, edition("lite", printing=printing))
+        self.assertIn("\\newcommand*{\\zpprintfootnotesize}{10}\n", tex)
+
     def test_the_source_is_printed_without_its_scheme(self):
         self.assertEqual(source_text("https://github.com/f-hluchnik/zpevnik"), "github.com/f-hluchnik/zpevnik")
 

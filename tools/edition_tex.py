@@ -5,7 +5,8 @@ year and source, the edition's title, subtitle and editors, the cover image,
 whether the edition is derived from the book (then the imprint prints the
 derivation sentence instead of the plain version line), and whether the printer's block
 leaves the cover and its back out (\\zpprintwithoutcover, from the block's `cover`, false for
-an edition whose cover is printed separately).
+an edition whose cover is printed separately), and the type size of the footnotes on paper
+(\\zpprintfootnotesize, from the block's `footnote_size_pt`, only if it sets one).
 `pages_tex` defines the pages zpevnik.tex puts into its fixed skeleton, resolved
 from edition.toml.
 The macros are defined with \\newcommand* so that an empty one compares equal to \\empty.
@@ -32,6 +33,7 @@ def source_text(url: str) -> str:
 
 def macros_tex(book: Book, edition: Edition) -> str:
     derived = edition.name != book.base_edition
+    block = edition.printing.block
     return "".join([
         define("zpbooktitle", escape_tex(book.title)),
         define("zpbookauthor", escape_tex(book.author)),
@@ -44,7 +46,8 @@ def macros_tex(book: Book, edition: Edition) -> str:
         define("zpcoverimage", edition.cover_image or ""),
         "\\newif\\ifzpderived\n",
         "\\zpderivedtrue\n" if derived else "",
-        "" if edition.printing.block.cover else define("zpprintwithoutcover", ""),
+        "" if block.cover else define("zpprintwithoutcover", ""),
+        "" if block.footnote_size_pt is None else define("zpprintfootnotesize", f"{block.footnote_size_pt:g}"),
     ])
 
 
